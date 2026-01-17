@@ -1,499 +1,537 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Terminal, 
-  Cpu, 
-  Database, 
-  ShieldCheck, 
-  Settings, 
-  ChevronRight, 
-  ExternalLink, 
-  Mail, 
-  Phone, 
-  Linkedin, 
-  MapPin, 
-  Award, 
-  BookOpen, 
-  Activity,
-  Warehouse,
-  Truck,
-  Briefcase,
-  X,
-  CheckCircle2,
-  Layers,
-  Download,
-  Cpu as CpuIcon
-} from 'lucide-react';
-
-const App = () => {
-  const [activeTab, setActiveTab] = useState('experience');
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // REPLACE THIS URL with your actual hosted PDF link (e.g., Google Drive, GitHub, etc.)
-  const cvDownloadUrl = "#"; 
-
-  const handleDownload = () => {
-    if (cvDownloadUrl === "#") {
-      window.print();
-    } else {
-      window.open(cvDownloadUrl, '_blank');
-    }
-  };
-
-  const stats = [
-    { label: 'Annual Savings', value: '₹80 Lacs', icon: <Truck className="w-5 h-5" /> },
-    { label: 'Vehicle TAT', value: '-4 Hours', icon: <Activity className="w-5 h-5" /> },
-    { label: 'MES Implementation', value: 'Multi-Site', icon: <Cpu className="w-5 h-5" /> }
-  ];
-
-  const experience = [
-    {
-      company: "Vesuvius IT & Shared Services",
-      role: "IT Analyst - Operation Technology",
-      period: "Nov 2024 - Present",
-      location: "Kolkata, India",
-      description: "Leading Industry 4.0 Digitization & Digitalization across strategic manufacturing plants.",
-      bullets: [
-        "Implementing AVEVA MES and Historian across greenfield and brownfield sites.",
-        "Executing Project JANUS for IT-OT network segregation to enhance cybersecurity.",
-        "Managing Jungheinrich WMS automation involving AGVs and VNA racks.",
-        "Deploying CMMS to reduce downtime and optimize maintenance cycles."
-      ],
-      tags: ["AVEVA MES", "ISA95", "OT Security", "AGV Automation"]
-    },
-    {
-      company: "Super Smelters Limited",
-      role: "Senior System Administrator",
-      period: "Jan 2019 - Oct 2024",
-      location: "Jamuria, India",
-      description: "Managed enterprise-scale IT/OT infrastructure and logistics automation.",
-      bullets: [
-        "Implemented TMS with auto weighment & billing, saving ₹80 Lacs/year.",
-        "Migrated HRMS to face recognition based software.",
-        "Awarded for excellence in executing the first live Disaster Recovery (DR) drill.",
-        "Enforced 5S and TPM principles across server infrastructure."
-      ],
-      tags: ["TMS", "Oracle ERP", "Disaster Recovery", "Infrastructure"]
-    }
-  ];
-
-  const projects = [
-    {
-      title: "AVEVA MES & inBatch (Greenfield)",
-      client: "Vizag VX Plant",
-      status: "Phase 1: AlSi Monolithics",
-      summary: "Leading the deployment of global AVEVA templates and Siemens PLC integration for a high-capacity refractory plant.",
-      specs: [
-        "Overseeing implementation of AVEVA MES and inBatch for AlSi-Monolithics and Flux products.",
-        "Collaborating with SCADA vendors to deploy Siemens PLC systems for seamless data acquisition.",
-        "Directing MES-ERP integration for automated production reporting and data synchronization.",
-        "Leading user training and onboarding for floor-level adoption of MES solutions.",
-        "Adhering to ISA95 standards for robust manufacturing system integration."
-      ]
-    },
-    {
-      title: "AVEVA MES (Brownfield & Greenfield)",
-      client: "Kolkata & Vizag VP Plants",
-      status: "Phase 2: Blending to Packing",
-      summary: "Optimizing production workflows for high-performance refractory products including VISO pieces and Taphole Clay.",
-      specs: [
-        "Successfully deployed the global AVEVA MES template developed by Neodyne.",
-        "Coordinated with SCADA vendors to modify and integrate Rockwell PLC systems with AVEVA MES.",
-        "Streamlining the Blending to Packing process to enhance process visibility.",
-        "Automating data flow from production floor to ERP for real-time reporting.",
-        "Ensuring seamless integration with existing brownfield plant operations."
-      ]
-    },
-    {
-      title: "AVEVA Historian Rollout",
-      client: "Multi-Site (Kolkata, Vizag VP/VX)",
-      status: "Tag Integration Phase",
-      summary: "Centralizing data collection for critical process parameters to enable informed operational decision-making.",
-      specs: [
-        "Leading tag collection and creation in coordination with SCADA vendors for all Indian sites.",
-        "Implementing AVEVA Historian for long-term storage and analysis of critical process data.",
-        "Ensuring accurate data capture for equipment performance and energy analysis.",
-        "Providing real-time insights to drive strategic decision-making across plants."
-      ]
-    },
-    {
-      title: "Project JANUS",
-      client: "Vesuvius Group Infrastructure",
-      status: "Active",
-      summary: "Critical segregation of IT and OT networks to mitigate cybersecurity risks and ensure network resilience.",
-      specs: [
-        "Segregated Vesuvius Group's IT and OT networks to mitigate multi-vector security risks.",
-        "Categorized servers and infrastructure into distinct IT and OT security zones.",
-        "Implemented rigorous access controls and restricted inter-network communication.",
-        "Alignment with global IT security policies and enhanced network resilience."
-      ]
-    },
-    {
-      title: "Jungheinrich WMS Automation",
-      client: "Multi-Site Supply Chain",
-      status: "Implementation",
-      summary: "Integrating AGVs and VNA racks for supply chain automation and real-time inventory management.",
-      specs: [
-        "Integration of Very Narrow Aisle (VNA) racks and Automated Guided Vehicles (AGVs).",
-        "Development of AGV logic for precise raw material movement within the warehouse.",
-        "Deployment of Zebra handheld devices for real-time inventory tracking.",
-        "Automating raw material flow across production lines to boost productivity."
-      ]
-    },
-    {
-      title: "Transport Management System",
-      client: "Super Smelters Ltd",
-      status: "Completed",
-      summary: "Legacy weighment upgrade to a cloud-integrated TMS, achieving significant annual cost savings.",
-      specs: [
-        "Led the upgrade to Apconic Goodstrack TMS with auto weighment and billing.",
-        "Saved approx ₹80 Lacs annually in paper, ink, and printing costs.",
-        "Reduced vehicle process turnaround time from 13 to 9 hours.",
-        "Integrated TMS with custom Oracle ERP using ORDS for streamlined data flow."
-      ]
-    }
-  ];
-
-  const ProjectModal = ({ project, onClose }) => {
-    if (!project) return null;
-    return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm animate-in fade-in duration-200">
-        <div className="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-          <div className="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
-            <div>
-              <span className="text-xs font-mono text-cyan-500 bg-cyan-500/10 px-2 py-1 rounded tracking-widest mb-2 inline-block uppercase">
-                {project.status}
-              </span>
-              <h3 className="text-2xl font-bold text-white">{project.title}</h3>
-            </div>
-            <button 
-              onClick={onClose}
-              className="p-2 hover:bg-slate-800 rounded-full text-slate-400 hover:text-white transition-colors"
-            >
-              <X size={24} />
-            </button>
-          </div>
-          <div className="p-8 max-h-[60vh] overflow-y-auto custom-scrollbar">
-            <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Technical Specifications</h4>
-            <ul className="space-y-4">
-              {project.specs.map((spec, idx) => (
-                <li key={idx} className="flex gap-4 items-start group">
-                  <CheckCircle2 size={20} className="text-cyan-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                  <span className="text-slate-300 leading-relaxed">{spec}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="p-6 bg-slate-950/50 border-t border-slate-800 flex justify-end">
-            <button 
-              onClick={onClose}
-              className="px-6 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition-colors"
-            >
-              Close Details
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-cyan-500/30 print:bg-white print:text-black font-sans">
-      <style>{`
-        .technical-grid {
-          background-image: 
-            linear-gradient(to right, #1e293b 1px, transparent 1px),
-            linear-gradient(to bottom, #1e293b 1px, transparent 1px);
-          background-size: 40px 40px;
-          mask-image: radial-gradient(ellipse at center, black, transparent 80%);
-        }
-        .pulse-accent {
-          box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-          animation: pulse 3s infinite;
-        }
-        @keyframes pulse {
-          0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
-          70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
-        }
-      `}</style>
-      
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-
-      {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 print:hidden ${isScrolled ? 'backdrop-blur-md bg-slate-950/80 border-b border-slate-800 h-16' : 'bg-transparent h-20'}`}>
-        <div className="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center text-slate-950 font-black transition-transform duration-500 ${isScrolled ? 'scale-90' : 'scale-110'}`}>
-              AP
-            </div>
-            <div className="flex flex-col">
-              <span className="font-black tracking-tighter text-xl text-white uppercase leading-none">Akash Pandey</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-cyan-500 font-bold">IT/OT Strategy</span>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <a href="mailto:akashoney1@gmail.com" className="p-3 bg-slate-900/50 border border-slate-800 rounded-full hover:border-cyan-500 hover:text-cyan-400 transition-all shadow-lg"><Mail size={18} /></a>
-            <a href="https://linkedin.com/in/inakashsysadmn" target="_blank" rel="noreferrer" className="p-3 bg-slate-900/50 border border-slate-800 rounded-full hover:border-cyan-500 hover:text-cyan-400 transition-all shadow-lg"><Linkedin size={18} /></a>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section Redesigned */}
-      <header className="relative pt-40 pb-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 technical-grid -z-10 opacity-30"></div>
-        <div className="absolute top-0 right-0 -z-10 w-2/3 h-2/3 bg-cyan-500/10 blur-[150px] rounded-full print:hidden"></div>
-        <div className="absolute -bottom-24 -left-24 -z-10 w-1/2 h-1/2 bg-blue-500/5 blur-[120px] rounded-full print:hidden"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash Pandey | Industry 4.0 & OT Specialist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
         
-        <div className="max-w-6xl mx-auto flex flex-col items-start">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-8 animate-pulse shadow-2xl">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 pulse-accent"></span> Systems Specialist
-          </div>
-          
-          <div className="relative group mb-4">
-            <h1 className="text-6xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] print:text-black">
-              AKASH<br />PANDEY
-            </h1>
-            <div className="absolute -right-12 top-0 text-cyan-500 opacity-20 hidden md:block select-none">
-              <CpuIcon size={180} strokeWidth={0.5} />
-            </div>
-          </div>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
 
-          <h2 className="text-2xl md:text-3xl font-light text-slate-400 max-w-2xl mb-8 leading-tight print:text-slate-800">
-            Engineered for <span className="text-white font-bold underline decoration-cyan-500/50 decoration-4 underline-offset-8">Scale</span>. 
-            Optimized for <span className="text-white font-bold underline decoration-blue-500/50 decoration-4 underline-offset-8">Security</span>.
-          </h2>
-          
-          <p className="text-lg text-slate-500 max-w-xl leading-relaxed mb-10 border-l-2 border-slate-800 pl-6 print:text-slate-700">
-            Leading high-impact digitalization initiatives at Vesuvius India Limited. 
-            Bridging the gap between physical operations and secure IT infrastructures using ISA95 standards.
-          </p>
-          
-          <div className="flex flex-wrap gap-4 print:hidden">
-            <button 
-              onClick={handleDownload}
-              className="px-10 py-4 bg-white text-slate-950 font-black rounded-xl hover:bg-cyan-500 transition-all flex items-center gap-3 shadow-2xl group active:scale-95"
-            >
-              {cvDownloadUrl === "#" ? "GENERATE PDF" : "DOWNLOAD CV"} 
-              <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-            <div className="flex items-center gap-6 px-4 text-slate-400 font-mono text-sm uppercase tracking-wider">
-              <div className="flex items-center gap-2"><MapPin size={16} className="text-cyan-500" /> Kolkata</div>
-              <div className="flex items-center gap-2 border-l border-slate-800 pl-6"><Phone size={16} className="text-cyan-500" /> 9563753485</div>
-            </div>
-          </div>
-        </div>
-      </header>
+        .technical-grid {
+            background-image: 
+                linear-gradient(to right, #1e293b 1px, transparent 1px),
+                linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+        }
 
-      {/* Stats Board */}
-      <section className="max-w-6xl mx-auto px-6 mb-20 relative">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {stats.map((stat, i) => (
-            <div key={i} className="bg-slate-900/40 backdrop-blur-md border border-slate-800/50 p-8 rounded-3xl flex items-center gap-6 group hover:border-cyan-500/30 transition-all hover:bg-slate-900/60 print:border-slate-300 print:bg-white shadow-xl">
-              <div className="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:scale-110 group-hover:text-white group-hover:bg-cyan-500 transition-all print:text-cyan-600 shadow-inner">
-                {stat.icon}
-              </div>
-              <div>
-                <div className="text-3xl font-black text-white leading-none mb-1 print:text-black tracking-tight">{stat.value}</div>
-                <div className="text-xs text-slate-500 font-bold uppercase tracking-[0.15em]">{stat.label}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        .pulse-accent {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            animation: pulse 3s infinite;
+        }
 
-      {/* Main Content Tabs */}
-      <main className="max-w-6xl mx-auto px-6 pb-20">
-        <div className="flex border-b border-slate-800/50 mb-12 overflow-x-auto no-scrollbar print:hidden">
-          {['experience', 'projects', 'education'].map((tab) => (
-            <button 
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-10 py-5 font-bold transition-all whitespace-nowrap border-b-2 text-sm uppercase tracking-widest ${activeTab === tab ? 'border-cyan-500 text-white' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
 
-        {/* Experience Content */}
-        {(activeTab === 'experience' || typeof window === 'undefined') && (
-          <div className="space-y-16">
-            {experience.map((exp, i) => (
-              <div key={i} className="group relative pl-12 border-l-2 border-slate-800 hover:border-cyan-500/50 transition-colors pb-8 print:border-slate-300">
-                <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-slate-950 border-4 border-slate-800 group-hover:border-cyan-500 transition-all print:hidden shadow-[0_0_15px_rgba(0,0,0,1)]"></div>
-                <div className="flex flex-col md:flex-row md:items-start justify-between mb-6 gap-4">
-                  <div>
-                    <h3 className="text-3xl font-black text-white group-hover:text-cyan-400 transition-colors print:text-black tracking-tight uppercase">{exp.role}</h3>
-                    <p className="text-cyan-500 font-bold text-lg uppercase tracking-wider mt-1 print:text-cyan-700">{exp.company}</p>
-                  </div>
-                  <div className="md:text-right print:text-left bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-800/50">
-                    <p className="text-white font-mono text-sm print:text-slate-600">{exp.period}</p>
-                    <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">{exp.location}</p>
-                  </div>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 selection:bg-cyan-500/30 print:bg-white print:text-black font-sans">
+
+    <!-- Modal -->
+    <div id="projectModal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+                <div>
+                    <span id="modalStatus" class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-2 py-1 rounded tracking-widest mb-2 inline-block uppercase border border-cyan-500/20"></span>
+                    <h3 id="modalTitle" class="text-2xl font-black text-white tracking-tight"></h3>
                 </div>
-                <p className="text-slate-400 text-lg mb-8 italic leading-relaxed max-w-3xl print:text-slate-700">{exp.description}</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 mb-8">
-                  {exp.bullets.map((bullet, j) => (
-                    <li key={j} className="flex items-start gap-4 text-slate-300 leading-relaxed print:text-slate-800 list-none group/item">
-                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 group-hover/item:scale-150 transition-transform shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-                      {bullet}
-                    </li>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-2 print:hidden">
-                  {exp.tags.map((tag, j) => (
-                    <span key={j} className="px-3 py-1 bg-slate-950 border border-slate-800 text-slate-500 text-[10px] font-black uppercase tracking-widest rounded hover:border-cyan-500 hover:text-cyan-400 transition-colors">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Projects Content */}
-        {activeTab === 'projects' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((proj, i) => (
-              <div key={i} className="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 -mr-16 -mt-16 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-colors"></div>
-                <div className="flex justify-between items-start mb-8 relative">
-                  <div className="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all shadow-inner">
-                    {proj.title.includes('MES') ? <Layers size={28} /> : proj.title.includes('WMS') ? <Warehouse size={28} /> : <Settings size={28} />}
-                  </div>
-                  <span className="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-[0.2em] uppercase border border-cyan-500/20">{proj.status.split(':')[0]}</span>
-                </div>
-                <h4 className="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors">{proj.title}</h4>
-                <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-6">{proj.client}</p>
-                <p className="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">
-                  {proj.summary}
-                </p>
-                <button 
-                  onClick={() => setSelectedProject(proj)}
-                  className="w-full mt-auto flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-xs font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95"
-                >
-                  SYSTEM SPECS <ChevronRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-800 rounded-full text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Education Content */}
-        {activeTab === 'education' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-              <h3 className="text-2xl font-black text-white mb-10 flex items-center gap-4 uppercase tracking-tighter">
-                <div className="p-2 bg-cyan-500/10 rounded-lg"><BookOpen className="text-cyan-500" /></div> Education
-              </h3>
-              <div className="space-y-8">
-                <div className="bg-slate-900/30 p-8 rounded-3xl border border-slate-800/50 hover:border-cyan-500/30 transition-all shadow-xl">
-                  <h4 className="text-xl font-black text-white mb-2 uppercase tracking-tight">Bachelor of Computer Application</h4>
-                  <p className="text-cyan-500 font-bold mb-4 uppercase text-xs tracking-widest">Advanced Information & Management Studies</p>
-                  <div className="flex justify-between items-center pt-4 border-t border-slate-800/50">
-                    <span className="text-slate-500 text-xs font-bold uppercase">Aggregate</span>
-                    <span className="text-white font-mono font-bold">67.4%</span>
-                  </div>
-                </div>
-                <div className="bg-slate-900/30 p-8 rounded-3xl border border-slate-800/50 opacity-70">
-                  <h4 className="text-xl font-black text-white mb-2 uppercase tracking-tight">Higher Secondary (CBSE)</h4>
-                  <p className="text-cyan-500 font-bold mb-4 uppercase text-xs tracking-widest">Guru Teg Bahadur Public School</p>
-                  <div className="flex justify-between items-center pt-4 border-t border-slate-800/50 font-mono text-sm">
-                    <span className="text-slate-500 uppercase text-xs font-bold">Aggregate</span>
-                    <span className="text-white font-bold">72%</span>
-                  </div>
-                </div>
-              </div>
-
-              <h3 className="text-2xl font-black text-white mt-16 mb-10 flex items-center gap-4 uppercase tracking-tighter">
-                <div className="p-2 bg-cyan-500/10 rounded-lg"><Award className="text-cyan-500" /></div> Certifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {['CompTIA A+ (Hardware)', 'CompTIA N+ (Network)', 'AVEVA Work Tasks', 'AVEVA System Platform', 'Advanced Excel Specialist', 'Ignition Specialist'].map((cert, i) => (
-                  <div key={i} className="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all hover:bg-slate-900/40">
-                    <div className="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
-                    <span className="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">{cert}</span>
-                  </div>
-                ))}
-              </div>
             </div>
-
-            <div>
-              <h3 className="text-2xl font-black text-white mb-10 flex items-center gap-4 uppercase tracking-tighter">
-                <div className="p-2 bg-cyan-500/10 rounded-lg"><Terminal className="text-cyan-500" /></div> Tech Arsenal
-              </h3>
-              <div className="space-y-10">
-                {[
-                  { title: "Automation & MES", skills: ['AVEVA MES', 'AVEVA Historian', 'AVEVA inBatch', 'SCADA Integration', 'Siemens PLC', 'Rockwell PLC', 'ISA95 Compliance', 'AGV Logic'] },
-                  { title: "Supply Chain & ERP", skills: ['Jungheinrich WMS', 'TMS (Goodstrack)', 'SAP B1 Integration', 'Oracle ERP', 'ORDS Integration', 'Automated Weighment'] },
-                  { title: "Infra & Security", skills: ['Network Segregation', 'Server Admin', 'Disaster Recovery', 'Active Directory', 'CCTV Surveillance', 'Face Recognition HRMS'] }
-                ].map((group, idx) => (
-                  <div key={idx}>
-                    <p className="text-[10px] uppercase text-cyan-500 font-black tracking-[0.25em] mb-4 flex items-center gap-3">
-                      <span className="w-10 h-px bg-cyan-500/30"></span> {group.title}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map(s => (
-                        <span key={s} className="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all cursor-default shadow-lg">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              <div className="mt-16 p-10 bg-gradient-to-br from-cyan-500/10 to-blue-500/5 border border-cyan-500/20 rounded-[2rem] relative overflow-hidden shadow-2xl">
-                <div className="absolute top-0 right-0 p-6 opacity-5 rotate-12">
-                  <ShieldCheck size={120} />
-                </div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-cyan-500 rounded-2xl text-slate-950 shadow-lg"><ShieldCheck size={28} /></div>
-                  <h4 className="text-xl font-black text-white uppercase tracking-tighter">DR Excellence</h4>
-                </div>
-                <p className="text-slate-400 text-lg leading-relaxed italic border-l-4 border-cyan-500 pl-6">
-                  "Awarded for exceptional execution of the first live Disaster Recovery drill at Super Smelters, ensuring 100% ERP uptime during critical simulations."
-                </p>
-              </div>
+            <div class="p-8 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-6">Technical Specifications</h4>
+                <ul id="modalSpecs" class="space-y-4 text-slate-300 leading-relaxed">
+                    <!-- Specs injected here -->
+                </ul>
             </div>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-20 px-6 print:hidden">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
-            <h5 className="font-black text-white mb-4 uppercase tracking-tighter text-4xl leading-none">Let's Secure the<br /><span className="text-cyan-500 italic font-light">Digital Industrial</span> Future.</h5>
-            <p className="text-slate-500 text-lg font-medium max-w-md">Currently optimizing global manufacturing systems in Kolkata, West Bengal.</p>
-          </div>
-          <div className="flex flex-wrap justify-center md:justify-end gap-6">
-            <a href="mailto:akashoney1@gmail.com" className="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-cyan-500 transition-all group shadow-2xl active:scale-95">
-              <Mail size={32} className="text-cyan-400 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="tel:9563753485" className="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-cyan-500 transition-all group shadow-2xl active:scale-95">
-              <Phone size={32} className="text-cyan-400 group-hover:scale-110 transition-transform" />
-            </a>
-            <a href="https://linkedin.com/in/inakashsysadmn" target="_blank" rel="noreferrer" className="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-cyan-500 transition-all group shadow-2xl active:scale-95">
-              <Linkedin size={32} className="text-cyan-400 group-hover:scale-110 transition-transform" />
-            </a>
-          </div>
+            <div class="p-6 bg-slate-950/50 border-t border-slate-800 flex justify-end">
+                <button onclick="closeModal()" class="px-8 py-3 bg-slate-800 hover:bg-white hover:text-slate-950 text-white rounded-xl text-xs font-black transition-all uppercase tracking-widest">Close Details</button>
+            </div>
         </div>
-        <div className="max-w-6xl mx-auto mt-20 pt-10 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] text-slate-600 font-black uppercase tracking-[0.3em]">
-          <span>AKASH PANDEY &copy; 2026</span>
-          <span className="flex items-center gap-2"><Cpu size={14} className="text-cyan-500" /> Digital Twin Ready</span>
-        </div>
-      </footer>
     </div>
-  );
-};
 
-export default App;
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 print:hidden h-20 bg-transparent">
+        <div class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div id="navLogo" class="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center text-slate-950 font-black transition-transform duration-500 scale-110 shadow-lg shadow-cyan-500/20">AP</div>
+                <div class="flex flex-col">
+                    <span class="font-black tracking-tighter text-xl text-white uppercase leading-none">Akash Pandey</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-cyan-500 font-bold">IT/OT Strategy</span>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <a href="mailto:akashoney1@gmail.com" class="p-3 bg-slate-900/50 border border-slate-800 rounded-full hover:border-cyan-500 hover:text-cyan-400 transition-all shadow-lg"><i data-lucide="mail" class="w-[18px] h-[18px]"></i></a>
+                <a href="https://linkedin.com/in/inakashsysadmn" target="_blank" class="p-3 bg-slate-900/50 border border-slate-800 rounded-full hover:border-cyan-500 hover:text-cyan-400 transition-all shadow-lg"><i data-lucide="linkedin" class="w-[18px] h-[18px]"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-40 pb-24 px-6 overflow-hidden">
+        <div class="absolute inset-0 technical-grid -z-10 opacity-30"></div>
+        <div class="absolute top-0 right-0 -z-10 w-2/3 h-2/3 bg-cyan-500/10 blur-[150px] rounded-full print:hidden"></div>
+        
+        <div class="max-w-6xl mx-auto flex flex-col items-start">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-8 shadow-2xl">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-accent"></span> Systems Specialist
+            </div>
+            
+            <div class="relative mb-4">
+                <h1 class="text-6xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] print:text-black uppercase">AKASH<br />PANDEY</h1>
+                <div class="absolute -right-12 top-0 text-cyan-500 opacity-20 hidden md:block select-none">
+                    <i data-lucide="cpu" class="w-[180px] h-[180px]" stroke-width="0.5"></i>
+                </div>
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-light text-slate-400 max-w-2xl mb-8 leading-tight print:text-slate-800">
+                Engineered for <span class="text-white font-bold underline decoration-cyan-500/50 decoration-4 underline-offset-8">Scale</span>. 
+                Optimized for <span class="text-white font-bold underline decoration-blue-500/50 decoration-4 underline-offset-8">Security</span>.
+            </h2>
+            
+            <p class="text-lg text-slate-500 max-w-xl leading-relaxed mb-10 border-l-2 border-slate-800 pl-6 print:text-slate-700">
+                Leading high-impact digitalization initiatives at Vesuvius India Limited. 
+                Bridging the gap between physical operations and secure IT infrastructures using ISA95 standards.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 print:hidden">
+                <button onclick="window.print()" class="px-10 py-4 bg-white text-slate-950 font-black rounded-xl hover:bg-cyan-500 transition-all flex items-center gap-3 shadow-2xl group active:scale-95">
+                    GENERATE PDF <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <div class="flex items-center gap-6 px-4 text-slate-400 font-mono text-sm uppercase tracking-wider">
+                    <div class="flex items-center gap-2"><i data-lucide="map-pin" class="text-cyan-500 w-4 h-4"></i> Kolkata</div>
+                    <div class="flex items-center gap-2 border-l border-slate-800 pl-6"><i data-lucide="phone" class="text-cyan-500 w-4 h-4"></i> 9563753485</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Board -->
+    <section class="max-w-6xl mx-auto px-6 mb-20 relative">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/50 p-8 rounded-3xl flex items-center gap-6 group hover:border-cyan-500/30 transition-all shadow-xl">
+                <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="truck"></i></div>
+                <div><div class="text-3xl font-black text-white tracking-tight">₹80 Lacs</div><div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Annual Savings</div></div>
+            </div>
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/50 p-8 rounded-3xl flex items-center gap-6 group hover:border-cyan-500/30 transition-all shadow-xl">
+                <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="activity"></i></div>
+                <div><div class="text-3xl font-black text-white tracking-tight">-4 Hours</div><div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Vehicle TAT</div></div>
+            </div>
+            <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/50 p-8 rounded-3xl flex items-center gap-6 group hover:border-cyan-500/30 transition-all shadow-xl">
+                <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="cpu"></i></div>
+                <div><div class="text-3xl font-black text-white tracking-tight">Multi-Site</div><div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">MES Deployment</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 pb-20">
+        <div class="flex border-b border-slate-800/50 mb-12 overflow-x-auto no-scrollbar print:hidden">
+            <button onclick="switchTab('experience')" data-tab-btn="experience" class="px-10 py-5 font-bold transition-all whitespace-nowrap border-b-2 text-sm uppercase tracking-[0.2em] text-white border-cyan-500">Experience</button>
+            <button onclick="switchTab('projects')" data-tab-btn="projects" class="px-10 py-5 font-bold transition-all whitespace-nowrap border-b-2 text-sm uppercase tracking-[0.2em] text-slate-500 border-transparent hover:text-slate-300">Digital Portfolio</button>
+            <button onclick="switchTab('education')" data-tab-btn="education" class="px-10 py-5 font-bold transition-all whitespace-nowrap border-b-2 text-sm uppercase tracking-[0.2em] text-slate-500 border-transparent hover:text-slate-300">Education & Skills</button>
+        </div>
+
+        <!-- Experience Tab -->
+        <div id="experience" data-tab-content class="space-y-16">
+            <div class="group relative pl-12 border-l-2 border-slate-800 hover:border-cyan-500/50 transition-colors pb-8 print:border-slate-300">
+                <div class="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-slate-950 border-4 border-slate-800 group-hover:border-cyan-500 transition-all"></div>
+                <div class="flex flex-col md:flex-row md:items-start justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="text-3xl font-black text-white tracking-tight uppercase">IT Analyst - Operation Technology</h3>
+                        <p class="text-cyan-500 font-bold text-lg tracking-wider mt-1">Vesuvius IT & Shared Services</p>
+                    </div>
+                    <div class="md:text-right bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-800/50">
+                        <p class="text-white font-mono text-sm">Nov 2024 - Present</p>
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Kolkata, India</p>
+                    </div>
+                </div>
+                <p class="text-slate-400 text-lg mb-8 italic leading-relaxed max-w-3xl">Leading Industry 4.0 Digitization & Digitalization across strategic manufacturing plants.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Implementing AVEVA MES and Historian across sites.</div>
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Executing Project JANUS for IT-OT segregation.</div>
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Managing Jungheinrich WMS automation (AGVs/VNA).</div>
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Deploying CMMS to optimize maintenance cycles.</div>
+                </div>
+            </div>
+            
+            <div class="group relative pl-12 border-l-2 border-slate-800 hover:border-cyan-500/50 transition-colors pb-8 print:border-slate-300">
+                <div class="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-slate-950 border-4 border-slate-800 group-hover:border-cyan-500 transition-all"></div>
+                <div class="flex flex-col md:flex-row md:items-start justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="text-3xl font-black text-white tracking-tight uppercase">Senior System Administrator</h3>
+                        <p class="text-cyan-500 font-bold text-lg tracking-wider mt-1">Super Smelters Limited</p>
+                    </div>
+                    <div class="md:text-right bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-800/50">
+                        <p class="text-white font-mono text-sm">Jan 2019 - Oct 2024</p>
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Jamuria, India</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Implemented TMS with auto weighment & billing (Saved ₹80 Lacs/yr).</div>
+                    <div class="flex items-start gap-4 text-slate-300 font-medium"><div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>Awarded for live Disaster Recovery (DR) drill execution.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Tab -->
+        <div id="projects" data-tab-content class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1: MES Greenfield -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="layers"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">Phase 1</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">AVEVA MES & inBatch (Greenfield)</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Vizag VX Plant</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Global templates deployment and Siemens PLC integration for a high-capacity refractory plant.</p>
+                <button onclick="openProject('mes_greenfield')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Project 2: MES Brownfield -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="layers"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">Phase 2</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">AVEVA MES (Brownfield)</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Kolkata & Vizag VP</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Workflow optimization for blending to packing with Rockwell PLC integration for brownfield sites.</p>
+                <button onclick="openProject('mes_brownfield')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Project 3: Historian -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="activity"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">Data</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">AVEVA Historian Rollout</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Multi-Site Infrastructure</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Centralizing real-time data collection across all India-based Vesuvius manufacturing plants.</p>
+                <button onclick="openProject('historian')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Project 4: Project JANUS -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="shield"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">Security</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">Project JANUS</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Vesuvius Group Global</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Critical segregation of IT and OT networks to mitigate risks and ensure global security compliance.</p>
+                <button onclick="openProject('janus')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Project 5: WMS -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="warehouse"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">WMS</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">Jungheinrich Automation</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Supply Chain Efficiency</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Integration of AGVs and VNA racks for supply chain automation and real-time inventory tracking.</p>
+                <button onclick="openProject('wms')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Project 6: TMS -->
+            <div class="bg-slate-900/30 border border-slate-800/50 p-8 rounded-3xl hover:bg-slate-900/50 transition-all flex flex-col h-full group hover:border-cyan-500/30 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class="p-4 bg-slate-950 rounded-2xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all"><i data-lucide="truck"></i></div>
+                    <span class="text-[10px] font-black text-cyan-500 bg-cyan-500/10 px-3 py-1.5 rounded tracking-widest uppercase border border-cyan-500/20">Logistics</span>
+                </div>
+                <h4 class="text-2xl font-black text-white mb-3 tracking-tight group-hover:text-cyan-400 transition-colors leading-tight">Transport Management System</h4>
+                <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-6">Super Smelters Ltd</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-10 flex-grow">Legacy weighment upgrade to TMS, saving approx ₹80 Lacs annually in operational costs.</p>
+                <button onclick="openProject('tms')" class="w-full flex items-center justify-center gap-3 bg-slate-950 border border-slate-800 hover:bg-white hover:text-slate-950 py-4 rounded-2xl text-white text-[10px] font-black transition-all uppercase tracking-[0.2em] group/btn shadow-xl active:scale-95">
+                    EXPLORE SPECS <i data-lucide="chevron-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Education Tab -->
+        <div id="education" data-tab-content class="hidden grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <h3 class="text-2xl font-black text-white mb-10 flex items-center gap-4 uppercase tracking-tighter">
+                    <div class="p-2 bg-cyan-500/10 rounded-lg"><i data-lucide="book-open" class="text-cyan-500"></i></div> Education
+                </h3>
+                <div class="space-y-8">
+                    <div class="bg-slate-900/30 p-8 rounded-3xl border border-slate-800/50 hover:border-cyan-500/30 transition-all shadow-xl">
+                        <h4 class="text-xl font-black text-white mb-2 uppercase tracking-tight">Bachelor of Computer Application</h4>
+                        <p class="text-cyan-500 font-bold mb-4 uppercase text-[10px] tracking-widest">Advanced Information & Management Studies</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-800/50">
+                            <span class="text-slate-500 text-[10px] font-black uppercase tracking-widest">Aggregate</span>
+                            <span class="text-white font-mono font-bold">67.4%</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/30 p-8 rounded-3xl border border-slate-800/50 opacity-70">
+                        <h4 class="text-xl font-black text-white mb-2 uppercase tracking-tight">Higher Secondary (CBSE)</h4>
+                        <p class="text-cyan-500 font-bold mb-4 uppercase text-[10px] tracking-widest">Guru Teg Bahadur Public School</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-800/50 font-mono text-sm">
+                            <span class="text-slate-500 uppercase text-[10px] font-bold">Aggregate</span>
+                            <span class="text-white font-bold">72%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl font-black text-white mt-16 mb-10 flex items-center gap-4 uppercase tracking-tighter">
+                    <div class="p-2 bg-cyan-500/10 rounded-lg"><i data-lucide="award" class="text-cyan-500"></i></div> Certifications
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">CompTIA A+ (Hardware)</span>
+                    </div>
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">CompTIA N+ (Network)</span>
+                    </div>
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">AVEVA Work Tasks</span>
+                    </div>
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">AVEVA System Platform</span>
+                    </div>
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">Advanced Excel Specialist</span>
+                    </div>
+                    <div class="p-5 border border-slate-800/50 rounded-2xl flex items-center gap-4 bg-slate-900/20 hover:border-cyan-500/30 transition-all">
+                        <div class="w-2.5 h-2.5 rounded-full bg-cyan-500 pulse-accent shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                        <span class="text-xs font-black text-slate-300 uppercase tracking-widest leading-tight">Ignition Specialist</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-black text-white mb-10 flex items-center gap-4 uppercase tracking-tighter">
+                    <div class="p-2 bg-cyan-500/10 rounded-lg"><i data-lucide="terminal" class="text-cyan-500"></i></div> Tech Arsenal
+                </h3>
+                <div class="space-y-10">
+                    <div>
+                        <p class="text-[10px] uppercase text-cyan-500 font-black tracking-[0.25em] mb-4 flex items-center gap-3">
+                            <span class="w-10 h-px bg-cyan-500/30"></span> Automation & MES
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">AVEVA MES</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">Historian</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">inBatch</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">SCADA</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">ISA95</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-cyan-500 font-black tracking-[0.25em] mb-4 flex items-center gap-3">
+                            <span class="w-10 h-px bg-cyan-500/30"></span> Supply Chain & ERP
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">Jungheinrich WMS</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">SAP B1</span>
+                            <span class="px-5 py-2.5 bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-black uppercase tracking-widest rounded-lg hover:border-cyan-500/50 hover:text-cyan-400 transition-all shadow-lg">Oracle ERP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 p-10 bg-gradient-to-br from-cyan-500/10 to-blue-500/5 border border-cyan-500/20 rounded-[2rem] relative overflow-hidden shadow-2xl">
+                    <h4 class="text-white font-bold mb-6 flex items-center gap-4 uppercase tracking-tighter">
+                        <div class="p-3 bg-cyan-500 rounded-2xl text-slate-950 shadow-lg"><i data-lucide="shield"></i></div> Award Highlights
+                    </h4>
+                    <div class="space-y-6">
+                        <p class="text-slate-400 text-sm leading-relaxed italic border-l-4 border-cyan-500 pl-6">
+                            "Excellence in Disaster Recovery Management - Super Smelters Limited (2022). Successful execution of the first live ERP DR drill."
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed italic border-l-4 border-cyan-500 pl-6">
+                            "Merit Certificate - IT Excellence (Secured >90% in Information Practices, CBSE)."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-20 px-6 print:hidden">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-center md:text-left">
+            <div>
+                <h5 class="font-black text-white mb-4 uppercase tracking-tighter text-4xl leading-none italic font-light">Let's Secure the<br /><span class="text-cyan-500 italic font-light">Digital Industrial</span> Future.</h5>
+                <p class="text-slate-500 text-lg font-medium max-w-md">Currently optimizing global manufacturing systems in Kolkata, India.</p>
+            </div>
+            <div class="flex flex-wrap justify-center md:justify-end gap-6 text-white">
+                <a href="mailto:akashoney1@gmail.com" class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-cyan-500 transition-all group shadow-2xl active:scale-95"><i data-lucide="mail" class="w-8 h-8 text-cyan-400 group-hover:scale-110 transition-transform"></i></a>
+                <a href="https://linkedin.com/in/inakashsysadmn" target="_blank" class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-cyan-500 transition-all group shadow-2xl active:scale-95"><i data-lucide="linkedin" class="w-8 h-8 text-cyan-400 group-hover:scale-110 transition-transform"></i></a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-20 pt-10 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] text-slate-600 font-black uppercase tracking-[0.3em]">
+            <span>AKASH PANDEY &copy; 2026</span>
+            <span class="flex items-center gap-2"><i data-lucide="cpu" class="w-[14px] h-[14px] text-cyan-500"></i> Digital Twin Ready</span>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const logo = document.getElementById('navLogo');
+            if (window.scrollY > 50) {
+                nav.classList.add('backdrop-blur-md', 'bg-slate-950/80', 'border-b', 'border-slate-800', 'h-16');
+                nav.classList.remove('h-20');
+                logo.classList.add('scale-90');
+                logo.classList.remove('scale-110');
+            } else {
+                nav.classList.remove('backdrop-blur-md', 'bg-slate-950/80', 'border-b', 'border-slate-800', 'h-16');
+                nav.classList.add('h-20');
+                logo.classList.remove('scale-90');
+                logo.classList.add('scale-110');
+            }
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+                btn.classList.remove('border-cyan-500', 'text-white');
+                btn.classList.add('border-transparent', 'text-slate-500');
+                if (btn.getAttribute('data-tab-btn') === tabId) {
+                    btn.classList.add('border-cyan-500', 'text-white');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                }
+            });
+
+            document.querySelectorAll('[data-tab-content]').forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: document.querySelector('main').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Project Specifications Data
+        const projectData = {
+            mes_greenfield: {
+                title: "AVEVA MES & inBatch (Greenfield)",
+                status: "Vizag VX Implementation",
+                specs: [
+                    "Deployment of Global AVEVA MES template developed by Neodyne.",
+                    "Collaborated with SCADA vendors to deploy Siemens PLC systems.",
+                    "Directing MES-ERP integration for automated production reporting.",
+                    "Managed seamless data acquisition and process control following ISA95.",
+                    "Spearheaded user training for floor-level adoption."
+                ]
+            },
+            mes_brownfield: {
+                title: "AVEVA MES (Brownfield)",
+                status: "Kolkata & Vizag VP",
+                specs: [
+                    "Successful deployment of global AVEVA MES template for specific mixes & Slide Gates.",
+                    "Coordinated with SCADA vendors to modify and integrate Rockwell PLC systems.",
+                    "Streamlining the Blending to Packing process workflows.",
+                    "Automated production reporting through deep MES-ERP integration.",
+                    "Ensured adherence to ISA95 standards across all site implementations."
+                ]
+            },
+            historian: {
+                title: "AVEVA Historian Rollout",
+                status: "Multi-Site Deployment",
+                specs: [
+                    "Coordinated with SCADA vendors for collection and creation of PLC tags.",
+                    "Implemented AVEVA Historian across all Vesuvius India sites.",
+                    "Centralized monitoring for critical process parameters.",
+                    "Enabled performance analysis and strategic operational decision-making.",
+                    "Successfully completed initial tag collection for real-time monitoring."
+                ]
+            },
+            janus: {
+                title: "Project JANUS",
+                status: "Cybersecurity Strategy",
+                specs: [
+                    "Led the segregation of Vesuvius Group's IT and OT networks.",
+                    "Identified and categorized servers into distinct IT and OT security groups.",
+                    "Implemented restricted communications between segregated networks.",
+                    "Mitigated cybersecurity risks across manufacturing site infrastructures.",
+                    "Ensured global compliance with IT security policies."
+                ]
+            },
+            wms: {
+                title: "Jungheinrich Automation",
+                status: "WMS Integration",
+                specs: [
+                    "Integrated Very Narrow Aisle (VNA) racks and Automated Guided Vehicles (AGVs).",
+                    "Worked with development teams to build precise AGV movement logic.",
+                    "Deployed Zebra handheld devices for real-time inventory management.",
+                    "Automated raw material flow across production lines.",
+                    "Boosted overall productivity and warehouse supply chain efficiency."
+                ]
+            },
+            tms: {
+                title: "Transport Digitization",
+                status: "Legacy System Upgrade",
+                specs: [
+                    "Led upgrade of legacy weighment to Apconic Goodstrack TMS.",
+                    "Saved approx ₹80 Lacs annually in operational printing costs.",
+                    "Reduced vehicle process turnaround time (TAT) from 13 to 9 hours.",
+                    "Integrated TMS with custom Oracle ERP using ORDS.",
+                    "Enhanced vehicle tracking and real-time MIS analytics."
+                ]
+            }
+        };
+
+        function openProject(key) {
+            const project = projectData[key];
+            document.getElementById('modalTitle').innerText = project.title;
+            document.getElementById('modalStatus').innerText = project.status;
+            const specsList = document.getElementById('modalSpecs');
+            specsList.innerHTML = '';
+            project.specs.forEach(spec => {
+                specsList.innerHTML += `<li class="flex gap-4 items-start group"><i data-lucide="check-circle-2" class="text-cyan-500 w-5 h-5 shrink-0 mt-0.5 group-hover:scale-110 transition-transform"></i><span class="text-slate-300 font-medium">${spec}</span></li>`;
+            });
+            lucide.createIcons();
+            document.getElementById('projectModal').classList.remove('hidden');
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
